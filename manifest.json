@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "THINK AURA AI",
+  "short_name": "THINK AURA",
+  "description": "Think Clearly. Solve Smarter. A dark glassmorphism AI workspace with AURA Chat, Thought Analyzer, Decision Maker, Action Planner, and multilingual Study Solver.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#060913",
+  "theme_color": "#060913",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
