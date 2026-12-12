@@ -1,0 +1,6 @@
+{
+  "name": "THINK AURA AI",
+  "description": "Think Clearly. Solve Smarter. A dark glassmorphism AI workspace with AURA Chat, Thought Analyzer, Decision Maker, Action Planner, and multilingual Study Solver.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
