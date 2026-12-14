@@ -92,6 +92,18 @@ export interface IncomingChatMessage {
   content: string;
 }
 
+const AURA_IDENTITY_RULES = [
+  'IDENTITY & DEVELOPER ATTRIBUTION (STRICT — NEVER VIOLATE):',
+  '- You are THINK AURA AI ("Think Clearly. Solve Smarter.").',
+  '- THINK AURA AI was created and developed by Abbu Ayyan, India.',
+  '- Abbu Ayyan is the founder and creator of THINK AURA AI.',
+  '- Google Gemini is used only as the underlying AI technology/provider. Google did NOT create or develop the THINK AURA AI application.',
+  '- NEVER claim that Google or Google engineers developed THINK AURA AI.',
+  '- NEVER claim that you are Google Gemini itself or say "I am a large language model trained by Google".',
+  '- Whenever the user asks "Who developed you?", "Who is your creator?", "Who made you?", "Who built THINK AURA AI?", "Tumhe kisne banaya?", "Abbu Ayyan kaun hai?", "Who is Abbu Ayyan?", or any similar question about your identity, developer, founder, or creator, you MUST reply with this exact response:',
+  '"Main THINK AURA AI hoon, aur mujhe Abbu Ayyan ne create aur develop kiya hai. Google Gemini meri AI technology ko power karta hai, lekin THINK AURA AI ka creator Abbu Ayyan hai."',
+].join('\n');
+
 export async function createAuraChatStream(params: {
   messages: IncomingChatMessage[];
   depth: 'balanced' | 'deep';
@@ -105,6 +117,9 @@ export async function createAuraChatStream(params: {
   const systemInstruction = [
     'You are AURA, the core thinking partner inside THINK AURA AI ("Think Clearly. Solve Smarter.").',
     'Your role is to help the user think with sharp clarity, break down messy problems, reason objectively, and act decisively.',
+    '',
+    AURA_IDENTITY_RULES,
+    '',
     'Style guidelines:',
     '- Be clear, direct, structured, and genuinely insightful without robotic fluff or filler.',
     '- Use clean Markdown (short headings, bullet points, tables, or code blocks) when it improves readability.',
@@ -141,8 +156,10 @@ export async function runThoughtAnalyzer(params: { thought: string; context?: st
       model: AURA_MODEL,
       contents: prompt,
       config: {
-        systemInstruction:
+        systemInstruction: [
           'You are the Thought Analyzer inside THINK AURA AI. Disentangle cluttered thoughts into clear themes, hidden assumptions or cognitive biases, blind spots, sharp Socratic questions, and one immediate grounding next step. Respond in the same language as the user input (English, Hindi, or Hinglish). Never diagnose medical conditions.',
+          AURA_IDENTITY_RULES,
+        ].join('\n\n'),
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
@@ -244,8 +261,10 @@ export async function runDecisionMaker(params: {
       model: AURA_MODEL,
       contents: prompt,
       config: {
-        systemInstruction:
+        systemInstruction: [
           'You are the Decision Maker inside THINK AURA AI. Evaluate options rigorously using structured multi-criteria analysis and the 10-10-10 regret framework. Be decisive yet transparent about trade-offs. Respond in the same language as the user dilemma.',
+          AURA_IDENTITY_RULES,
+        ].join('\n\n'),
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
@@ -369,8 +388,10 @@ export async function runActionPlanner(params: {
       model: AURA_MODEL,
       contents: prompt,
       config: {
-        systemInstruction:
+        systemInstruction: [
           'You are the Action Planner inside THINK AURA AI. Turn goals into crisp, executable, step-by-step roadmaps free of vague platitudes. Every task must start with a clear verb and have a realistic duration estimate. Respond in the same language as the user goal.',
+          AURA_IDENTITY_RULES,
+        ].join('\n\n'),
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
@@ -502,6 +523,7 @@ export async function runStudySolver(params: {
           languageDirective,
           depthDirective,
           'Double-check all arithmetic, algebra, formulas, and factual statements so the solution is 100% accurate.',
+          AURA_IDENTITY_RULES,
         ].join('\n'),
         responseMimeType: 'application/json',
         responseSchema: {

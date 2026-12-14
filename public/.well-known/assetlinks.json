@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.render.think_aura_ai.twa",
+      "sha256_cert_fingerprints": [
+        "EB:25:06:55:34:9A:5A:81:E2:3B:DF:38:D9:11:F1:DB:2E:A2:36:44:CC:69:FF:A8:0B:38:4D:BA:9B:94:BC:12"
+      ]
+    }
+  }
+]

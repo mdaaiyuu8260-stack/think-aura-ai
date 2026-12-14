@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: #060913;
+    color: #eef2ff;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #060913;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle obsidian ambient aura canvas */
+.aura-canvas {
+  background-color: #060913;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 18% -10%, rgba(37, 99, 235, 0.22), transparent 65%),
+    radial-gradient(ellipse 56% 44% at 86% 6%, rgba(124, 58, 237, 0.2), transparent 62%),
+    radial-gradient(ellipse 52% 40% at 50% 108%, rgba(59, 130, 246, 0.1), transparent 68%);
+}
+
+/* Single-elevation dark glass surface */
+.aura-glass {
+  background: linear-gradient(155deg, rgba(16, 23, 42, 0.78) 0%, rgba(10, 15, 30, 0.72) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+}
+
+.aura-glass-subtle {
+  background: rgba(13, 19, 36, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+/* Primary electric blue -> royal purple accent gradient */
+.aura-gradient-bg {
+  background: linear-gradient(135deg, #2563eb 0%, #6366f1 52%, #7c3aed 100%);
+}
+
+.aura-gradient-text {
+  background: linear-gradient(115deg, #60a5fa 0%, #818cf8 48%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Markdown prose formatting for AURA AI responses */
+.aura-prose {
+  font-size: 0.9375rem;
+  line-height: 1.68;
+  color: #e2e8f0;
+  letter-spacing: 0.008em;
+}
+
+.aura-prose > *:first-child {
+  margin-top: 0;
+}
+
+.aura-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.aura-prose p {
+  margin: 0.65rem 0;
+}
+
+.aura-prose h1,
+.aura-prose h2,
+.aura-prose h3 {
+  font-family: var(--font-display);
+  color: #f8fafc;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.aura-prose h1 { font-size: 1.25rem; }
+.aura-prose h2 { font-size: 1.125rem; }
+.aura-prose h3 { font-size: 1rem; }
+
+.aura-prose ul,
+.aura-prose ol {
+  margin: 0.65rem 0;
+  padding-left: 1.35rem;
+}
+
+.aura-prose ul { list-style-type: disc; }
+.aura-prose ol { list-style-type: decimal; }
+
+.aura-prose li {
+  margin: 0.3rem 0;
+}
+
+.aura-prose strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.aura-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 0.12rem 0.36rem;
+  border-radius: 0.35rem;
+  color: #93c5fd;
+}
+
+.aura-prose pre {
+  margin: 0.85rem 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(5, 8, 18, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  overflow-x: auto;
+}
+
+.aura-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 0.825rem;
+}
+
+.aura-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-size: 0.875rem;
+}
+
+.aura-prose th,
+.aura-prose td {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.aura-prose th {
+  background: rgba(30, 41, 59, 0.65);
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.aura-prose blockquote {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.9rem;
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0.6rem;
+  color: #cbd5e1;
+}
+
+.aura-prose a {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
