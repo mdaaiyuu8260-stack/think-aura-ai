@@ -210,13 +210,7 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
-    app.get('/.well-known/assetlinks.json', (_req, res) => {
-      const file = path.join(distPath, '.well-known', 'assetlinks.json');
-      if (fs.existsSync(file)) {
-        return res.type('application/json').sendFile(file);
-      }
-      return res.status(404).json({ error: 'Asset links file not found' });
-    });
+    
 app.get('/.well-known/assetlinks.json', (_req, res) => {
   const file = path.join(distPath, '.well-known', 'assetlinks.json');
 
