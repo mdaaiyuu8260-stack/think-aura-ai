@@ -1,3 +1,4 @@
+
 [
   {
     "relation": [
@@ -7,7 +8,7 @@
       "namespace": "android_app",
       "package_name": "com.onrender.think_aura_ai.twa",
       "sha256_cert_fingerprints": [
-        "EB:25:06:55:34:9A:5A:81:E2:3B:DF:38:D9:11:F1:DB:2E:A2:36:44:CC:69:FF:A8:0B:38:4D:BA:9B:94:BC:12"
+        "6F:11:7A:6E:01:0C:97:94:03:1C:2D:2F:A3:F4:FA:D1:70:AB:F2:B1:AF:61:DB:0F:E7:CD:79:79:EC:66:B5:EF"
       ]
     }
   }
